@@ -1,35 +1,69 @@
 import { useState } from "react";
-
-export default function RegistationForm() {
+export default function RegistrationForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.taarget,
-      value,
+      [e.target.name]: e.target.value,
     });
   };
-  const handdleSubmit =(e) =>{
+  const handleSubmit = (e) => {
     e.preventDefault();
-      if(!formData.name || !formData.email || !formData.password) {
-        SpeechSynthesisErrorEvent("All fields are required!");
-        return;
-      }
-      if(!formData.email.includes("@")){
-        SpeechSynthesisErrorEvent("enter a valid email");
-        return;
-      }
-      if(formData.password.length< 0) {
-        SpeechSynthesisErrorEvent("Password must be a characters long!");
-        return;
-      };
-      return (
-
-      )
-  }
+    if (!formData.name || !formData.email || !formData.password) {
+      SpeechSynthesisErrorEvent("All fields are required!");
+      return;
+    }
+    if (!formData.email.includes("@")) {
+      SpeechSynthesisErrorEvent("enter a valid email");
+      return;
+    }
+    if (formData.password.length < 6) {
+      SpeechSynthesisErrorEvent("Password must be a characters long!");
+      return;
+    }
+    if (formData.password !== formData.confirmPassword) {
+      alert("password do not match !");
+      return;
+    }
+    alert("Regitration successfull!");
+  };
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter Name"
+        value={formData.name}
+        onChange={handleChange}
+      />
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter Email"
+        value={formData.email}
+        onChange={handleChange}
+      />
+      <input
+        type="password"
+        name="password"
+        placeholder="Enter password"
+        value={formData.password}
+        onChange={handleChange}
+      />
+      <input
+        type="password"
+        name="confirmPassword"
+        placeholder="Confirm Password"
+        value={formData.confirmPassword}
+        onChange={handleChange}
+      />
+      <button type="submit">Register</button>
+    </form>
+  );
 }
